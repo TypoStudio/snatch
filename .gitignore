@@ -1,0 +1,7 @@
+.build/
+Snatch.app/
+dist/
+.omc/
+*.dmg
+snatch-dbg.log
+.DS_Store
