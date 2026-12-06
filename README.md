@@ -39,9 +39,6 @@ combination of ⌃ ⌥ ⇧ ⌘ and a trigger of *mouse-move* or *drag*.
 brew install --cask TypoStudio/tap/snatch
 ```
 
-> The cask lives at [`Casks/snatch.rb`](Casks/snatch.rb). Until a release is published, build
-> the DMG yourself (below) or install from source.
-
 ### DMG
 
 Download the latest `Snatch-x.y.dmg` from
