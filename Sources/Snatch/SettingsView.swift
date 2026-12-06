@@ -10,7 +10,9 @@ private let settingsHeight: CGFloat = 520
 
 struct ShortcutsSettingsView: View {
     @ObservedObject var store: GestureStore
-    @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
+    // ObservableObject instead of @State: the Command Line Tools SDK lacks the
+    // SwiftUIMacros plugin that @State now requires, so @State fails to build without Xcode.
+    @ObservedObject private var loginItem = LoginItem()
 
     /// Both gestures resolve to the same trigger + modifiers → resize would never fire.
     private var conflict: Bool {
@@ -39,7 +41,7 @@ struct ShortcutsSettingsView: View {
 
             Section("일반") {
                 Toggle("로그인 시 실행", isOn: Binding(
-                    get: { launchAtLogin },
+                    get: { loginItem.enabled },
                     set: { setLaunchAtLogin($0) }
                 ))
             }
@@ -64,8 +66,12 @@ struct ShortcutsSettingsView: View {
         } catch {
             NSLog("Snatch: 로그인 항목 변경 실패 - \(error.localizedDescription)")
         }
-        launchAtLogin = (SMAppService.mainApp.status == .enabled)
+        loginItem.enabled = (SMAppService.mainApp.status == .enabled)
     }
+}
+
+private final class LoginItem: ObservableObject {
+    @Published var enabled = SMAppService.mainApp.status == .enabled
 }
 
 /// Editor for one gesture: modifier keys + trigger, with a live summary.

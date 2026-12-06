@@ -1,6 +1,6 @@
 cask "snatch" do
   version "0.4"
-  sha256 "27f0809e5ecbbcb23800188eac24ec3f11d9314e53aa71485f19ecaf1a69f052"
+  sha256 "c46c6b26ebc9e68e4e250d560947bc6c2fe8a220b4ca980e9aca244cca7cd6ba"
 
   url "https://github.com/TypoStudio/snatch/releases/download/v#{version}/Snatch-#{version}.dmg"
   name "Snatch"
